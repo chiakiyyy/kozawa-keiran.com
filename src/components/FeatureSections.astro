@@ -5,43 +5,43 @@ import { processSteps } from '../data/commitment';
 const points = [
   {
     num: '01',
+    alt: 'エサ場で餌を食べる鶏たち',
     img: '/images/feature/feature-chickens.jpg',
     fallback: false,
     ja: '健康な鶏から、健康なたまごを',
     body: '鶏の健康を第一に、衛生的な環境で育てています。飼料には、富山県推奨品種の飼料用米を15％以上配合しています。',
-    icon: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EA5514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26c0-7 3-13 7-13s7 6 7 13"/><circle cx="17" cy="9" r="5"/><path d="M21 7l4-2-1 4"/><path d="M14 8l-1.5-1.5"/></svg>`,
   },
   {
     num: '02',
+    alt: '白いお皿に割った新鮮な卵',
     img: '/images/feature/feature-egg.jpg',
     fallback: false,
     ja: '新鮮さをそのままに',
     body: '毎朝集めたたまごを、鮮度を保ったまま出荷しています。卵本来のコクと甘みを味わえます。',
-    icon: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EA5514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="17" cy="19" rx="10" ry="12"/><path d="M17 7V4"/></svg>`,
   },
   {
     num: '03',
-    img: '/images/feature/feature-factory.jpg',
+    alt: '布の上に並べた卵と、割った卵',
+    img: '/images/hero_main.png',
     fallback: false,
     ja: '徹底した品質管理',
     body: '出荷までの工程ごとに、ひびや異常のある卵を取り除いています。工程は、下の「出荷までの流れ」でご紹介します。',
-    icon: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EA5514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="16" height="22" rx="2"/><path d="M13 13h8M13 18h8M13 23h5"/></svg>`,
   },
   {
     num: '04',
+    alt: '卵を台車ごと配送車へ積み込む様子',
     img: '/images/business_hero.png',
     fallback: false,
     ja: '迅速・丁寧な配送',
     body: '富山市内へは、自社便でお届けしています。数量や納品日のご希望にも、できる限りお応えします。',
-    icon: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EA5514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="17" height="11" rx="1.5"/><path d="M20 14h6l4 5v3h-10v-8z"/><circle cx="9" cy="25" r="2.4"/><circle cx="25" cy="25" r="2.4"/></svg>`,
   },
   {
     num: '05',
-    img: '/images/feature/feature-family.jpg',
+    alt: '食卓を囲んで手を合わせる家族',
+    img: '/images/shop/hero-family.jpg',
     fallback: false,
     ja: '地域の食卓を支える存在へ',
     body: '創業から変わらず、富山の飲食店とご家庭へ。地元に根ざして、たまごを届け続けます。',
-    icon: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EA5514" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="3.2"/><circle cx="23" cy="9" r="3.2"/><path d="M5 27v-4a6 6 0 016-6h0a6 6 0 016 6v4"/><path d="M17 27v-4a6 6 0 016-6h0a6 6 0 016 6v4"/></svg>`,
   },
 ];
 ---
@@ -54,9 +54,8 @@ const points = [
           {points.map(p => (
             <div class="fe-row">
               <div class:list={["fe-row-img", { "img-fallback": p.fallback }]}>
-                <img src={p.img} {...dim(p.img)} alt={p.ja} loading="lazy" onerror="this.closest('.fe-row-img').classList.add('img-fallback')"/>
+                <img src={p.img} {...dim(p.img)} alt={p.alt} loading="lazy" onerror="this.closest('.fe-row-img').classList.add('img-fallback')"/>
               </div>
-              <div class="fe-row-icon" set:html={p.icon}></div>
               <div class="fe-row-body">
                 <span class="fe-row-num">{p.num}</span>
                 <h3>{p.ja}</h3>
@@ -91,30 +90,23 @@ const points = [
 .fe-points-head { text-align:center; margin-bottom:3.5rem; }
 .fe-points-head h2 { font-family:'Zen Kaku Gothic New',sans-serif; font-size:clamp(1.3rem,2.6vw,1.7rem); font-weight:700; color:#643E2F; }
 .fe-points-line { display:block; width:2.5rem; height:2px; background:var(--brand); margin:1.1rem auto 0; }
-.fe-list { display:flex; flex-direction:column; gap:2.25rem; }
-.fe-row {
-  position:relative; display:grid; grid-template-columns:320px 1fr; gap:2.5rem; align-items:center;
-  background:#fff; border-radius:16px; padding:1.75rem 2.25rem 1.75rem 0; overflow:hidden;
-}
-.fe-row-img { width:320px; height:230px; border-radius:14px; overflow:hidden; flex-shrink:0; margin-left:0; }
+.fe-list { display:flex; flex-direction:column; gap:5rem; max-width:1040px; margin:0 auto; }
+.fe-row { display:grid; grid-template-columns:1.1fr 1fr; gap:3.5rem; align-items:center; background:none; padding:0; overflow:visible; }
+.fe-row:nth-child(even) .fe-row-img { order:2; }
+.fe-row-img { width:100%; aspect-ratio:3/2; height:auto; border-radius:28px; overflow:hidden; border:8px solid #fff; box-shadow:0 16px 40px rgba(112,70,24,.14); background:#fff; }
 .fe-row-img img { width:100%; height:100%; object-fit:cover; display:block; }
 .fe-row-img.img-fallback { background:linear-gradient(135deg,#FAEEDA,#F2C97A); display:flex; align-items:center; justify-content:center; }
 .fe-row-img.img-fallback img { display:none; }
-.fe-row-icon {
-  position:absolute; left:296px; top:50%; transform:translateY(-50%);
-  width:56px; height:56px; border-radius:50%; background:var(--soft);
-  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.15);
-  flex-shrink:0; z-index:2;
-}
-.fe-row-body { padding-left:2.5rem; }
-.fe-row-num { font-family:Manrope,sans-serif; font-size:1.5rem; font-weight:700; color:#643E2F; letter-spacing:.02em; display:block; margin-bottom:.35rem; }
-.fe-row-body h3 { font-family:'Zen Kaku Gothic New',sans-serif; font-size:1.2rem; font-weight:700; color:#643E2F; margin-bottom:.6rem; }
-.fe-row-body p { font-size:1rem; color:#6E5144; line-height:1.85; margin:0; max-width:560px; }
-@media (max-width:1024px) {
-  .fe-row { grid-template-columns:1fr; padding:1.75rem; }
-  .fe-row-img { width:100%; height:220px; }
-  .fe-row-icon { position:static; transform:none; margin-bottom:1rem; }
-  .fe-row-body { padding-left:0; }
+.fe-row-body { padding:0; }
+.fe-row-num { display:inline-block; font-family:'Zen Maru Gothic',Manrope,sans-serif; font-size:2.6rem; font-weight:700; line-height:1; color:#EA5514; letter-spacing:.02em; margin-bottom:.5rem; }
+.fe-row-num::after { content:''; display:block; width:2.4rem; height:3px; border-radius:3px; background:#EA5514; margin-top:.6rem; }
+.fe-row-body h3 { font-size:clamp(1.25rem,2.2vw,1.6rem); font-weight:700; color:#643E2F; margin:.9rem 0 .8rem; line-height:1.6; }
+.fe-row-body p { font-size:1.05rem; color:#6E5144; line-height:2; margin:0; max-width:none; }
+@media (max-width:860px) {
+  .fe-list { gap:3.2rem; }
+  .fe-row { grid-template-columns:1fr; gap:1.4rem; }
+  .fe-row:nth-child(even) .fe-row-img { order:0; }
+  .fe-row-img { border-width:6px; border-radius:22px; }
 }
 .fe-points .container, .fe-process .container { max-width:1200px; margin:0 auto; padding:0 2rem; }
 .fe-points { padding:96px 0; background: var(--bg); }

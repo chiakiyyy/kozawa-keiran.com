@@ -45,6 +45,8 @@ export const imgSize: Record<string, [number, number]> = {
   '/images/products/brand.webp': [585, 585],
   '/images/products/pack.webp': [585, 585],
   '/images/products/quail-onsen.webp': [585, 585],
+  '/images/store/office-entrance.webp': [1600, 1200],
+  '/images/store/office-exterior.webp': [1600, 1200],
   '/images/shop/health-baby.jpg': [1536, 1024],
   '/images/shop/health-egg.jpg': [1536, 1024],
   '/images/shop/hero-family.jpg': [1536, 1024],

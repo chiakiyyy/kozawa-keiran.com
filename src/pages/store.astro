@@ -1,4 +1,5 @@
 ---
+import { dim } from '../data/imgsize';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import PageHero from '../components/PageHero.astro';
@@ -25,6 +26,10 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
         <dl class="st-dl">
           {rows.map(([dt, dd]) => (<><dt>{dt}</dt><dd>{dt === '電話番号' ? <a href="tel:076-466-3815">{dd}</a> : dd}</dd></>))}
         </dl>
+        <div class="st-photos">
+          <figure><img src="/images/store/office-entrance.webp" {...dim('/images/store/office-entrance.webp')} alt="小澤鶏卵 事務所の入口" loading="lazy"/><figcaption>事務所の入口</figcaption></figure>
+          <figure><img src="/images/store/office-exterior.webp" {...dim('/images/store/office-exterior.webp')} alt="小澤鶏卵 事務所の外観" loading="lazy"/><figcaption>事務所の外観</figcaption></figure>
+        </div>
         <div class="st-map">
           <iframe title="小澤鶏卵の地図" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="360"></iframe>
         </div>
@@ -45,4 +50,9 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
 .st-map { margin-top: 2.5rem; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #fff; }
 .st-map iframe { width: 100%; height: 100%; border: 0; display: block; }
 @media (max-width: 640px) { .st-dl { grid-template-columns: 1fr; } .st-dl dt { border-bottom: 0; padding-bottom: 0; } }
+.st-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 2.4rem 0; }
+.st-photos figure { margin: 0; }
+.st-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border: 8px solid #fff; border-radius: 28px; box-shadow: 0 16px 40px rgba(112,70,24,.14); background: #fff; }
+.st-photos figcaption { margin-top: .7rem; text-align: center; font-size: .95rem; color: #6E5144; font-weight: 700; letter-spacing: .06em; }
+@media (max-width: 640px) { .st-photos { grid-template-columns: 1fr; } .st-photos img { border-width: 6px; border-radius: 22px; } }
 </style>

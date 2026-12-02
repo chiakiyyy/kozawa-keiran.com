@@ -137,7 +137,7 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
             <p class="tp-card-price"><strong>{yen(g.price)}</strong>円<small>{g.shippingFee === 0 ? '（送料込み）' : `（送料${yen(g.shippingFee)}円）`}</small></p>
             <div class="tp-card-btns">
               <a href="/gift/" class="tp-btn tp-btn--red"><i class="tp-ic tp-ic--arrow" aria-hidden="true"></i>商品の詳細へ</a>
-              <a href={`/gift/order/?item=${g.id}`} class="tp-btn tp-btn--gold"><svg class="tp-ic-cart" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>注文する</a>
+              <a href={`/gift/order/?item=${g.id}`} class="tp-btn tp-btn--gold">注文する</a>
             </div>
           </article>
         ))}

@@ -85,7 +85,7 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
           </table>
         </div>
         <div class:list={["ab-company-img", { "img-fallback": false }]}>
-          <img src="/images/feature/feature-egg.jpg" width="1000" height="667" alt="パック詰めされたたまご" loading="lazy" onerror="this.closest('.ab-company-img').classList.add('img-fallback')"/>
+          <img src="/images/store/office-entrance.webp" width="1600" height="1200" alt="小澤鶏卵 事務所の入口" loading="lazy" onerror="this.closest('.ab-company-img').classList.add('img-fallback')"/>
         </div>
       </div>
         <p style="text-align:center;margin:2rem 0 0"><a href={mapUrl} target="_blank" rel="noopener" class="btn-circle">地図で見る（Googleマップ）</a></p>
@@ -169,7 +169,7 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICom
 .ab-table tr { border-bottom:1px solid rgba(0,0,0,.12); }
 .ab-table th { width:8rem; text-align:left; padding:.85rem 1rem .85rem 0; font-size:.97rem; font-weight:700; color:#643E2F; vertical-align:top; white-space:nowrap; }
 .ab-table td { padding:.85rem 0; font-size:1rem; color:#6E5144; line-height:1.7; vertical-align:top; }
-.ab-company-img { border-radius:16px; overflow:hidden; aspect-ratio:4/3; }
+.ab-company-img { border:8px solid #fff; border-radius:28px; overflow:hidden; aspect-ratio:4/3; box-shadow:0 16px 40px rgba(112,70,24,.14); background:#fff; }
 .ab-company-img img { width:100%; height:100%; object-fit:cover; display:block; }
 .ab-company-img.img-fallback { background:linear-gradient(135deg,#FFE200,#EA5514); display:flex; align-items:center; justify-content:center; }
 .ab-company-img.img-fallback img { display:none; }

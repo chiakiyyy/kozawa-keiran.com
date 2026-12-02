@@ -54,7 +54,7 @@ import ContactSection from '../components/ContactSection.astro';
             <li>✓ 1ケース（約10kg）から</li>
             <li>✓ 請求書払い（掛け売り）</li>
           </ul>
-          <p style="margin-top:1.5rem"><a href="/business/" class="btn btn-primary">法人のお客様へ →</a></p>
+          <p style="margin-top:1.5rem"><a href="/business/" class="btn btn-primary">法人のお客様へ</a></p>
         </div>
         <div class:list={["pd-biz-img", { "img-fallback": false }]}>
           <img src="/images/feature/feature-factory.jpg" width="375" height="249" alt="検卵ライン" loading="lazy" onerror="this.closest('.pd-biz-img').classList.add('img-fallback')"/>
@@ -115,7 +115,7 @@ import ContactSection from '../components/ContactSection.astro';
 .pd-card { display:block; text-decoration:none; color:inherit; border-radius:14px; overflow:hidden; background:white; border:1px solid rgba(0,0,0,.12); box-shadow:0 4px 18px rgba(44,44,42,.05); transition:transform .2s, box-shadow .2s; }
 .pd-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(44,44,42,.1); }
 .pd-card-img { position:relative; aspect-ratio:4/3; background:linear-gradient(135deg,#FCE9B8,#FFE200); display:flex; align-items:center; justify-content:center; }
-.pd-card-badge { position:absolute; top:.75rem; left:.75rem; background:var(--brand); color:var(--on-brand); font-size: .75rem; font-weight:700; padding:.25rem .65rem; border-radius:999px; z-index:2; }
+.pd-card-badge { position:absolute; top:.75rem; left:.75rem; background:var(--cta); color:#fff; font-size: .75rem; font-weight:700; padding:.25rem .65rem; border-radius:999px; z-index:2; }
 .pd-card-body { padding:1.25rem 1.1rem 1.5rem; }
 .pd-card-body h3 { font-family:'Zen Kaku Gothic New',sans-serif; font-size:1rem; font-weight:700; color:#643E2F; margin-bottom:.5rem; }
 .pd-card-note { font-size:.92rem; color:#6E5144; line-height:1.7; margin-bottom:1rem; min-height:3.4em; }
