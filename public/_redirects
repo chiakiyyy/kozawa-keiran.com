@@ -14,3 +14,7 @@
 /news/detail/   /            301
 /news           /            301
 /news/          /            301
+/feature        /about/      301
+/feature/       /about/      301
+/works          /business/   301
+/works/         /business/   301
