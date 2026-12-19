@@ -22,6 +22,7 @@ export const imgSize: Record<string, [number, number]> = {
   '/images/feature3.png': [600, 400],
   '/images/fried-egg.png': [320, 289],
   '/images/gift/egg-10.webp': [830, 830],
+  '/images/gift/egg-6gift.webp': [830, 830],
   '/images/gift/egg-20.webp': [788, 788],
   '/images/gift/tkg-set.webp': [752, 752],
   '/images/gift/tkg-wrapping.webp': [832, 832],

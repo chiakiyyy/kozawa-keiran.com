@@ -20,7 +20,7 @@ export const productGroups: ProductGroup[] = [
     lead: '飲食店・製菓・給食施設など、まとまった数量でお使いの方向けです。サイズをお選びいただけます。',
     img: '/images/products/biz-10kg.webp',
     items: [
-      { name: 'とれたて', spec: '10kg箱' },
+      { name: 'とれたて（白玉）', spec: '10kg箱' },
       { name: '10kg箱 LL' }, { name: '10kg箱 L' }, { name: '10kg箱 M' }, { name: '10kg箱 MS' }, { name: '10kg箱 S' },
       { name: '赤玉', spec: '10kg箱' },
     ],
@@ -31,7 +31,7 @@ export const productGroups: ProductGroup[] = [
     lead: '小売店・店頭販売、ご家庭向けのパック詰めです。',
     img: '/images/products/pack.webp',
     items: [
-      { name: 'とれたて', spec: 'パック' },
+      { name: 'とれたて（白玉）', spec: 'パック' },
       { name: '10個入パック L' }, { name: '10個入パック M' }, { name: '10個入パック MS' }, { name: '10個入パック S' },
       { name: '6個入パック' },
       { name: '赤玉パック' },
