@@ -4,8 +4,9 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
-const { title, description = '富山県の鶏卵専門店・小澤鶏卵。1945年創業、80年以上の実績。富山市を中心に飲食店・ホテル・給食施設・スーパーへ業務用たまごを当日配達。個人宅配・定期納品・催事対応も承ります。', ogImage = '/og-image.jpg' } = Astro.props;
+const { title, description = '富山県の鶏卵専門店・小澤鶏卵。1945年創業、80年以上の実績。富山市を中心に飲食店・ホテル・給食施設・スーパーへ業務用たまごを当日配達。個人宅配・定期納品・催事対応も承ります。', ogImage = '/og-image.jpg', noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -19,6 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <title>{title}</title>
     <meta name="description" content={description}/>
+    {noindex && <meta name="robots" content="noindex, nofollow"/>}
     <meta name="keywords" content="富山 卵 業務用, 富山 たまご 配達, 小澤鶏卵, 富山市 鶏卵, 業務用卵 富山, 飲食店 卵 富山, たまご 定期配達 富山"/>
     <link rel="canonical" href={canonicalURL}/>
     <meta property="og:type" content="website"/>
@@ -26,7 +28,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description}/>
     <meta property="og:url" content={canonicalURL}/>
     <meta property="og:site_name" content="小澤鶏卵"/>
-    <meta property="og:image" content={new URL('/og-image.jpg', Astro.site)}/>
+    <meta property="og:image" content={new URL(ogImage, Astro.site)}/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:locale" content="ja_JP"/>
@@ -67,7 +69,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       ],
       "sameAs": ["https://line.me/ti/p/@215bpskd", "https://kozawa.theshop.jp/"],
       "priceRange": "¥",
-      "servesCuisine": "鶏卵・たまご",
       "areaServed": [{"@type":"State","name":"富山県"},{"@type":"City","name":"富山市"}],
       "knowsAbout": ["業務用卵","鶏卵卸売","たまご"]
     }
