@@ -9,7 +9,7 @@ import { gifts, giftOptions, paymentMethods, rakutenPayGuide } from '../../data/
 const squareUrls = Object.fromEntries(gifts.map(g => [g.id, g.squareUrl]));
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrMTrF_xGZw_xx5gorTiYiqP6bcTxgDRWJjVn4lInl_7lg55dEQc0Cxy_lF73HMFm6/exec';
 ---
-<Layout title="ギフト注文フォーム｜小澤鶏卵" description="小澤鶏卵のギフトのご注文フォームです。商品・数量・お届け先を入力して送信してください。">
+<Layout title="ギフト注文フォーム｜小澤鶏卵" description="小澤鶏卵のギフトのご注文フォームです。商品・数量・お届け先を入力して送信してください。" noindex>
   <Header/>
   <main>
     <PageHero en="Order" ja="ギフト注文フォーム" lead="ご注文内容を入力してください。送信後、お支払い手順をご案内します。"/>
@@ -26,7 +26,9 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrMTrF_xGZw_xx5g
               <div class="od-group od-grow">
                 <label class="form-label" for="item">商品 <span class="req">*</span></label>
                 <select class="form-select" id="item" name="item" required>
-                  {gifts.map(g => <option value={g.id} data-price={g.price} data-ship={g.shippingFee}>{g.name}（{g.price.toLocaleString('ja-JP')}円・{g.shippingFee ? '送料別' : '送料込み'}）</option>)}
+                  {gifts.flatMap(g => g.variants
+                    ? g.variants.map(v => <option value={v.id} data-price={v.price} data-ship={g.shippingFee}>{g.name} {v.label}（{v.price.toLocaleString('ja-JP')}円・税込・送料込み）</option>)
+                    : [<option value={g.id} data-price={g.price} data-ship={g.shippingFee}>{g.name}（{g.price.toLocaleString('ja-JP')}円・税込・{g.shippingFee ? '送料別' : '送料込み'}）</option>])}
                 </select>
               </div>
               <div class="od-group">
@@ -36,7 +38,7 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrMTrF_xGZw_xx5g
             </div>
             <div class="od-row">
               <div class="od-group od-grow">
-                <label class="form-label" for="noshi">のし（＋{giftOptions.noshi}円）</label>
+                <label class="form-label" for="noshi">のし（＋{giftOptions.noshi}円・税込）</label>
                 <select class="form-select" id="noshi" name="noshi">
                   <option value="なし">なし</option><option value="お中元">お中元</option><option value="お歳暮">お歳暮</option>
                   <option value="内祝い">内祝い</option><option value="御祝">御祝</option><option value="その他（備考に記入）">その他（備考に記入）</option>
@@ -44,12 +46,13 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrMTrF_xGZw_xx5g
               </div>
               <div class="od-group od-grow">
                 <span class="form-label">ギフトボックス</span>
-                <label class="od-check"><input type="checkbox" id="giftbox" name="gift_box" value="希望する"/> ギフトボックスにする（＋{giftOptions.box}円）</label>
+                <label class="od-check"><input type="checkbox" id="giftbox" name="gift_box" value="希望する"/> ギフトボックスにする（＋{giftOptions.box}円・税込）</label>
               </div>
             </div>
             <p class="od-hint">※のし・ギフトボックスは別料金です。1回のご注文につき、それぞれ1回分をいただきます。のしをご希望の場合は、依頼人（贈り主）のお名前を、備考欄にご記入ください。</p>
-            <p class="od-total">合計の目安（送料込み）：<strong id="total">0</strong> 円</p>
-            <p class="od-hint">※北海道は＋500円、沖縄は＋1,000円の送料を別途いただきます。お試し10個入りは、3点以上の送料を別途ご案内します。最終金額は、確認メールでご案内します。</p>
+            <p class="od-total">合計の目安（税込・送料込み）：<strong id="total">0</strong> 円</p>
+            <p class="od-hint">※北海道+760円・沖縄+1,000円（税込）の追加送料は合計の目安に含みません。お試し10個入りは、3点以上の送料を別途ご案内します。最終金額は、確認メールでご案内します。</p>
+            <p class="od-hint">発送は月・水・金です。お支払いは確認メール後7日以内にお願いし、入金確認後の直近の発送日から1〜2日がお届けの目安です。ご希望日に添えない場合は、確認メールでご案内します。</p>
           </fieldset>
 
           <fieldset class="od-box">
@@ -91,7 +94,7 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrMTrF_xGZw_xx5g
             <p class="od-hint">注文の送信後、選んだ方法でのお支払い手順を画面とメールでご案内します。</p>
           </fieldset>
 
-          <label class="od-check"><input type="checkbox" name="privacy" required/> <span><a href="/privacy/" class="od-link">プライバシーポリシー</a>に同意する <span class="req">*</span></span></label>
+          <label class="od-check"><input type="checkbox" name="privacy" required/> <span><a href="/privacy/" class="od-link">プライバシーポリシー</a>と<a href="/legal/" class="od-link">特定商取引法に基づく表記</a>に同意する <span class="req">*</span></span></label>
 
           <div class="od-submit">
             <button type="submit" class="btn btn-primary">注文を送信する</button>

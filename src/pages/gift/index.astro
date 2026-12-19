@@ -8,13 +8,13 @@ import ContactSection from '../../components/ContactSection.astro';
 import { gifts, giftNotes } from '../../data/gifts';
 
 const scenes = ['お中元', 'お歳暮', '内祝い', '誕生日・お祝い', '手土産'];
-const yen = (g: { price: number; shippingFee: number }) =>
-  `${g.price.toLocaleString('ja-JP')}円（${g.shippingFee ? '送料別' : '送料込み'}）`;
+const yen = (g: { price: number; shippingFee: number; priceNote?: string }) =>
+  `${g.price.toLocaleString('ja-JP')}円${g.priceNote ?? ''}（税込・${g.shippingFee ? '送料別' : '送料込み'}）`;
 ---
-<Layout title="卵ギフト・オンラインショップ｜卵かけご飯セット・朝どれ卵｜小澤鶏卵" description="富山の鶏卵専門店・小澤鶏卵のオンラインショップ。卵かけご飯セットや、朝どれ卵20個入り（いずれも送料込み）を、チルドゆうパックでお届けします。お中元・お歳暮・内祝いに。">
+<Layout title="卵ギフト・オンラインショップ｜朝どれ赤玉・卵かけご飯セット｜小澤鶏卵" description="富山の鶏卵専門店・小澤鶏卵のオンラインショップ。約3割しかない希少な朝どれ赤玉（Lサイズ）のギフトを、価格据え置きでチルドゆうパック配送。お中元・お歳暮・内祝いに。">
   <Header/>
   <main>
-    <PageHero en="Gift" ja="ギフト・オンラインショップ" lead="お中元・お歳暮・内祝いに。富山のおいしいを、大切な方へお届けします。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#lineup" class="btn btn-primary">ギフトを選ぶ</a></p></PageHero>
+    <PageHero en="Gift" ja="ギフト・オンラインショップ" lead="お中元・お歳暮・内祝いに。日本の卵のうち約3割しかない希少な赤玉を、価格据え置きで大切な方へお届けします。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#lineup" class="btn btn-primary">ギフトを選ぶ</a></p></PageHero>
 
     <section class="sec">
       <div class="container">
@@ -51,6 +51,7 @@ const yen = (g: { price: number; shippingFee: number }) =>
               </div>
               <div class="gift-body">
                 <h3>{g.name}</h3>
+                <p class="gift-reason">{g.reason}</p>
                 <p class="gift-desc">{g.desc}</p>
                 <p class="gift-contents">内容：{g.contents}</p>
                 <div class="gift-buy">
@@ -64,7 +65,7 @@ const yen = (g: { price: number; shippingFee: number }) =>
             </article>
           ))}
         </div>
-        <p class="gift-note-main">※価格・内容は変更になる場合があります。最新の情報は注文確認時にご案内します。</p>
+        <p class="gift-note-main">※価格はすべて税込です。価格・内容は変更になる場合があります。最新の情報は注文確認時にご案内します。<br/><a href="/legal/">特定商取引法に基づく表記</a>／<a href="/delivery/">送料とお届けについて</a></p>
       </div>
     </section>
 
@@ -155,6 +156,7 @@ const yen = (g: { price: number; shippingFee: number }) =>
 .gift-track { border-radius: 20px; }
 .gift-body { padding: 1.2rem .2rem 0; gap: .6rem; }
 .gift-body h3 { font-size: 1.2rem; line-height: 1.6; }
+.gift-reason { margin: 0; font-size: .92rem; font-weight: 700; color: var(--cta-text); line-height: 1.7; }
 .gift-contents { margin: 0; font-size: .95rem; color: #643E2F; font-weight: 700; line-height: 1.8; }
 .gift-buy { margin-top: auto; padding-top: .8rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .gift-buy-price .gift-price { margin: 0; font-size: 1.5rem; }
