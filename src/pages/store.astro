@@ -10,19 +10,23 @@ import ContactSection from '../components/ContactSection.astro';
 const rows = [
   ['所在地', '〒939-2716 富山県富山市婦中町下轡田25-1'],
   ['電話番号', '076-466-3815'],
-  ['営業時間', '月〜土 8:00〜17:00（日曜・祝日は休業）'],
+  ['営業時間', '月〜土 8:00〜17:00（日祝休業）'],
+  ['駐車場', 'あり（事務所前の敷地内）'],
+  ['購入方法', '卵は鮮度のため奥で保管しています。事務所でお気軽に声をかけてください。'],
+  ['直売の商品・価格', '日によって変わります。お電話・LINEでご確認ください。'],
 ];
 const mapQuery = encodeURIComponent('富山県富山市婦中町下轡田25-1');
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
 ---
-<Layout title="直売所のご案内｜富山市婦中町の鶏卵専門店｜小澤鶏卵" description="富山市婦中町下轡田にある、小澤鶏卵の直売所のご案内です。所在地・営業時間・地図をご確認いただけます。">
+<Layout title="卵の直売所・アクセス｜富山市婦中町｜小澤鶏卵" description="富山市婦中町の小澤鶏卵。事務所前で朝どれ赤玉を直売しています。駐車場あり、月〜土8:00〜17:00（日祝休業）。卵は奥で保管しているため、事務所で声をかけてください。">
   <Header/>
   <main>
-    <PageHero en="Store" ja="直売所のご案内" lead="小澤鶏卵（富山市婦中町）へのアクセスと営業時間のご案内です。ご来店の前に、お電話でご確認いただくと安心です。"/>
+    <PageHero en="Store" ja="直売所のご案内" lead="富山市婦中町の事務所前で、朝どれ赤玉を直売しています。駐車場があります。ご来店の前に、お電話・LINEでご確認いただくと安心です。"/>
 
     <section class="sec">
       <div class="container st">
-        <div class="ttl"><h2 class="ttl-en">所在地・営業時間</h2></div>
+        <div class="ttl"><h2 class="ttl-en">所在地・営業時間・購入方法</h2></div>
+        <p class="st-lead">卵は鮮度のため奥で保管していますので、事務所でお気軽に声をかけてください。直売の商品・価格は日によって変わります。お電話（<a href="tel:076-466-3815">076-466-3815</a>）・LINEでご確認ください。</p>
         <dl class="st-dl">
           {rows.map(([dt, dd]) => (<><dt>{dt}</dt><dd>{dt === '電話番号' ? <a href="tel:076-466-3815">{dd}</a> : dd}</dd></>))}
         </dl>
@@ -43,6 +47,8 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
 </Layout>
 <style>
 .st { max-width: 960px; }
+.st-lead { line-height: 2; margin: 0 0 2rem; }
+.st-lead a { color: var(--cta-text); font-weight: 700; }
 .st-dl { display: grid; grid-template-columns: 9rem 1fr; margin: 0; border-top: 1px solid var(--border); }
 .st-dl dt, .st-dl dd { padding: 1.2rem .5rem; border-bottom: 1px solid var(--border); margin: 0; }
 .st-dl dt { font-weight: 700; color: #643E2F; }

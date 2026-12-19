@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const rows = [
+  { dt: '販売事業者', dd: '小澤鶏卵（代表 小澤 龍生）' },
+  { dt: '所在地', dd: '〒939-2716 富山県富山市婦中町下轡田25-1' },
+  { dt: '電話番号', dd: '076-466-3815（月〜土 8:00〜17:00、日祝休業）' },
+  { dt: 'メールアドレス', dd: 'info@kozawa-keiran.com' },
+  { dt: '販売価格', dd: '各商品ページに税込価格で表示しています。' },
+  { dt: '商品代金以外の必要料金', dd: '送料：送料込みの商品は、本州・四国・九州への送料はかかりません。北海道は+760円、沖縄は+1,000円（いずれも税込）の追加送料をいただきます。お試し10個入りは送料1,200円（税込）です（同商品2点まで追加送料なし。3点以上は別途ご案内します）。ギフトボックス300円（税込）、のし20円（税込）は、1回のご注文につきそれぞれ1回分をいただきます。メッセージカードは無料です。' },
+  { dt: 'お支払い方法', dd: 'クレジットカード（Square）／楽天ペイ残高送金。注文フォーム送信後、確認メールでお支払い方法をご案内します。このサイトのフォームではクレジットカード情報を入力しません。' },
+  { dt: 'お支払い時期', dd: '確認メール後7日以内にお支払いください。入金の確認後に発送します。期限内に入金が確認できない場合は、ご注文を取り消すことがあります。' },
+  { dt: '商品の引渡時期', dd: '発送は月・水・金です。入金確認後の直近の発送日（当日〜3日が目安）にチルドゆうパックで発送し、発送から1〜2日がお届けの目安です（地域により前後します）。お届け希望日に添えない場合は、確認メールでご案内します。' },
+  { dt: '返品・交換', dd: '食品のため、お客様都合による返品・交換はお受けできません。配送中の割れ・品質不良は、到着後3日以内に写真をLINEでお送りください。再送または該当分を返金いたします。' },
+  { dt: 'キャンセル', dd: '発送前は、電話・LINE・メールでご連絡いただければキャンセルできます。発送後のキャンセルはお受けできません。' },
+  { dt: '賞味の目安', dd: '生食の場合は、採卵日より14日以内にお召し上がりください。卵の保管・取り扱いには十分ご注意ください。' },
+];
+---
+<Layout title="特定商取引法に基づく表記｜小澤鶏卵" description="小澤鶏卵の特定商取引法に基づく表記です。販売事業者、販売価格、送料、お支払い方法・時期、引渡時期、返品・交換についてご案内します。">
+  <Header/>
+  <main>
+    <PageHero en="Legal" ja="特定商取引法に基づく表記" lead="オンラインショップでのご注文に関する、販売条件のご案内です。"/>
+
+    <section class="sec">
+      <div class="container nrw">
+        <dl class="dl">
+          {rows.map(r => (<><dt>{r.dt}</dt><dd>{r.dd}</dd></>))}
+        </dl>
+        <p class="note">商品・価格・送料の詳細は<a href="/gift/">ギフト・オンラインショップ</a>と<a href="/delivery/">送料とお届けについて</a>のページでもご確認いただけます。</p>
+      </div>
+    </section>
+
+    <ContactSection/>
+  </main>
+  <Footer/>
+</Layout>
+
+<style>
+.nrw { max-width: 1000px; }
+.dl { display: grid; grid-template-columns: 13rem 1fr; margin: 0; border-top: 1px solid var(--border); }
+.dl dt, .dl dd { padding: 1.2rem .5rem; border-bottom: 1px solid var(--border); margin: 0; }
+.dl dt { font-weight: 700; color: #643E2F; font-size: 1.03rem; }
+.dl dd { font-size: 1.05rem; line-height: 1.9; letter-spacing: .03em; }
+.note { font-size: .95rem; color: var(--muted); margin-top: 1.5rem; line-height: 1.9; }
+.note a { color: var(--cta-text); font-weight: 700; }
+@media (max-width: 640px) { .dl { grid-template-columns: 1fr; } .dl dt { border-bottom: 0; padding-bottom: 0; } }
+</style>

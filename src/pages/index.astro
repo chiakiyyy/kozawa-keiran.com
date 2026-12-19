@@ -17,12 +17,12 @@ const yen = (n: number) => n.toLocaleString('ja-JP');
 const entries = [
   { label: '法人のお客様', egg: '/images/entry/egg-biz.webp', href: '/business/', img: '/images/business_hero.png', art: '/images/illust-biz.png', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="42" width="62" height="40" rx="4" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M70 54h18l14 14v14H70z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M77 58h10l8 9H77z" fill="#FFF6CC"/><circle cx="28" cy="86" r="9" fill="#643E2F"/><circle cx="88" cy="86" r="9" fill="#643E2F"/><circle cx="28" cy="86" r="3.5" fill="#fff"/><circle cx="88" cy="86" r="3.5" fill="#fff"/><ellipse cx="39" cy="61" rx="10" ry="12.5" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M8 74h62" stroke="#CF470E" stroke-width="3"/></svg>`, bg: '#FBE7D5', desc: '飲食店・ホテル・給食施設・スーパーなどへ、業務用たまごを当日配達します。', go: '法人のお客様はこちら' },
   { label: 'オンラインショップ', egg: '/images/entry/egg-shop.webp', href: '/gift/', img: '/images/gift/tkg-set.webp', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="12" width="52" height="96" rx="10" fill="#fff" stroke="#643E2F" stroke-width="3"/><rect x="40" y="24" width="40" height="52" rx="3" fill="#FFF6CC"/><ellipse cx="60" cy="48" rx="10" ry="13" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><rect x="42" y="82" width="36" height="14" rx="7" fill="#CF470E"/><path d="M52 89h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`, bg: '#FFF0C2', desc: 'ギフトや、ご家庭用のたまごを、オンラインでご注文いただけます。', go: 'ご注文はこちら' },
-  { label: '直売所のご案内', egg: '/images/entry/egg-store.webp', href: '/store/', img: '/images/shop/hero-family.jpg', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="56" width="80" height="48" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M14 56l8-24h76l8 24z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M42 32l-6 24M60 32v24M78 32l6 24" stroke="#fff" stroke-width="5"/><rect x="48" y="72" width="24" height="32" fill="#FFE200" stroke="#643E2F" stroke-width="3"/><ellipse cx="60" cy="19" rx="7" ry="9" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M26 74h14v12H26z" fill="#FFF6CC" stroke="#643E2F" stroke-width="2"/></svg>`, bg: '#E6EEF2', desc: '富山市婦中町の店舗です。所在地と営業時間をご案内します。', go: 'アクセスを見る' },
+  { label: '直売所のご案内', egg: '/images/entry/egg-store.webp', href: '/store/', img: '/images/shop/hero-family.jpg', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="56" width="80" height="48" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M14 56l8-24h76l8 24z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M42 32l-6 24M60 32v24M78 32l6 24" stroke="#fff" stroke-width="5"/><rect x="48" y="72" width="24" height="32" fill="#FFE200" stroke="#643E2F" stroke-width="3"/><ellipse cx="60" cy="19" rx="7" ry="9" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M26 74h14v12H26z" fill="#FFF6CC" stroke="#643E2F" stroke-width="2"/></svg>`, bg: '#E6EEF2', desc: '富山市婦中町の事務所です。駐車場・所在地・営業時間をご案内します。', go: 'アクセスを見る' },
 ];
 const storeRows = [
   ['所在地', '〒939-2716 富山県富山市婦中町下轡田25-1'],
   ['電話番号', '076-466-3815'],
-  ['営業時間', '月〜土 8:00〜17:00（日曜・祝日は休業）'],
+  ['営業時間', '月〜土 8:00〜17:00（日祝休業）'],
 ];
 const bizPoints = [
   { title: '富山市内へ自社配送', body: '<span class="nw">温度を管理して、</span><span class="nw">自社便で</span><span class="nw">お届けします</span>' },
@@ -33,7 +33,7 @@ const bizPoints = [
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('富山県富山市婦中町下轡田25-1');
 const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/images/shop/point4.jpg', '/images/feature/feature-factory.jpg', '/images/shop/hero-family.jpg', '/images/business_hero.png'];
 ---
-<Layout title="富山の卵卸・業務用たまご・卵ギフト通販｜小澤鶏卵" description="富山の鶏卵専門店・小澤鶏卵。1945年創業。飲食店・洋菓子店・ホテル・給食施設へ業務用たまご（10kg箱・パック卵）を卸売・配達しています。卵かけご飯セットなどのたまごギフトも、オンラインでご注文いただけます。">
+<Layout title="富山の卵卸・業務用たまご・卵ギフト通販｜小澤鶏卵" description="1945年から、富山の朝に。富山の鶏卵専門店・小澤鶏卵は、業務用たまごの卸売・当日配達と、希少な朝どれ赤玉のギフト通販を行っています。">
   <Header/>
   <main>
 
@@ -51,12 +51,22 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
         <p>富山の<span class="ac">食卓</span>と、</p>
         <p><span class="ac">まちのお店</span>へ。</p>
       </div>
-      <p class="tp-concept-lead fade-up">1945年創業。<br/>富山でたまごを届け続ける、小澤鶏卵。</p>
+      <p class="tp-concept-lead fade-up">1945年から、富山の朝に。<br/>富山でたまごを届け続ける、小澤鶏卵。</p>
+      <ul class="tp-points fade-up">
+        <li><strong>希少な赤玉</strong><span>日本の卵の約3割。価格据え置きでお届け</span></li>
+        <li><strong>富山市内・当日配達</strong><span>月・水・金9:30までのご注文で夕方にお届け</span></li>
+        <li><strong>事務所前で直売</strong><span>駐車場あり。商品・価格はお電話・LINEで</span></li>
+      </ul>
       <div class="tp-fv-cta fade-up">
         <a href="/business/" class="tp-btn tp-btn--red"><i class="tp-ic tp-ic--arrow" aria-hidden="true"></i>法人のお客様へ</a>
         <a href="/gift/" class="tp-btn tp-btn--gold">ギフト・ご自宅用はこちら</a>
       </div>
     </section>
+
+    <div class="tp-notice fade-up" role="note">
+      <span class="tp-notice-badge">お知らせ</span>
+      <p>商品内容を、希少な<strong>赤玉</strong>にリニューアルしました。お値段は据え置きです。お歳暮・のし対応の<a href="/gift/#egg-6gift">6個入りギフト</a>も販売中です。</p>
+    </div>
 
     <!-- 02 目的別の3つの入口 -->
     <section class="tp-entry-wrap">
@@ -126,15 +136,17 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
       <div class="tp-lineup-head fade-up">
         <p class="tp-lineup-sub">個人のお客様・オンラインショップ</p>
         <h2 class="tp-lineup-ttl">ご家庭にも、<br/>大切な方にも。</h2>
-        <p class="tp-lineup-lead">毎日の食卓に。大切な方への贈り物に。<br/>10個入りから、小澤鶏卵のたまごをお届けします。</p>
+        <p class="tp-lineup-lead">毎日の食卓に。大切な方への贈り物に。<br/>6個入りギフトから、小澤鶏卵の朝どれ赤玉をお届けします。</p>
       </div>
       <div class="tp-grid">
-        {gifts.slice(0, 3).map(g => (
+        {gifts.map(g => (
           <article class="tp-card fade-up">
             <a href="/gift/" class="tp-card-img"><img src={g.img} {...dim(g.img)} alt={g.name} loading="lazy"/></a>
             <h3>{g.name}</h3>
+            <p class="tp-card-reason">{g.reason}</p>
             <p class="tp-card-contents">{g.contents}</p>
-            <p class="tp-card-price"><strong>{yen(g.price)}</strong>円<small>{g.shippingFee === 0 ? '（送料込み）' : `（送料${yen(g.shippingFee)}円）`}</small></p>
+            <p class="tp-card-price"><strong>{yen(g.price)}</strong>円{g.priceNote ?? ''}<small>{g.shippingFee === 0 ? '（税込・送料込み）' : `（税込・送料${yen(g.shippingFee)}円）`}</small></p>
+            <p class="tp-card-ship">{g.shippingNote}</p>
             <div class="tp-card-btns">
               <a href="/gift/" class="tp-btn tp-btn--red"><i class="tp-ic tp-ic--arrow" aria-hidden="true"></i>商品の詳細へ</a>
               <a href={`/gift/order/?item=${g.id}`} class="tp-btn tp-btn--gold">注文する</a>
@@ -212,11 +224,22 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
 .tp-lineup-sub { margin: 0 0 .6rem; color: var(--cta-text); font-weight: 700; letter-spacing: .1em; }
 .tp-lineup-ttl { margin: 0 0 1.2rem; font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: .12em; }
 .tp-lineup-lead { margin: 0; line-height: 2.1; color: var(--muted); }
-.tp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2.5rem; max-width: 1120px; margin: 0 auto; }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 3rem 2.5rem; max-width: 1120px; margin: 0 auto; }
 .tp-grid--4 { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.8rem; }
 .tp-card-img { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--bg); }
 .tp-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
 .tp-card-img:hover img { transform: scale(1.04); }
+.tp-notice { max-width: 1120px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; background: #fff; border: 2px solid var(--brand); border-radius: 999px; text-align: center; }
+.tp-notice-badge { background: var(--cta); color: #fff; font-weight: 700; font-size: .82rem; padding: .25rem .9rem; border-radius: 999px; white-space: nowrap; }
+.tp-notice p { margin: 0; line-height: 1.8; }
+.tp-notice a { color: var(--cta-text); font-weight: 700; }
+.tp-points { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.tp-points li { background: #fff; border-top: 6px solid var(--brand); border-radius: 16px; padding: 1rem 1.4rem; display: flex; flex-direction: column; gap: .2rem; text-align: center; box-shadow: 0 6px 18px rgba(100,62,47,.08); }
+.tp-points strong { color: var(--cta-text); font-size: 1.05rem; }
+.tp-points span { font-size: .88rem; color: var(--muted); }
+.tp-card-reason { margin: 0 0 .4rem; text-align: center; font-size: .9rem; font-weight: 700; color: var(--cta-text); line-height: 1.7; }
+.tp-card-contents { margin: 0 0 .6rem; text-align: center; font-size: .9rem; color: var(--muted); line-height: 1.8; }
+.tp-card-ship { margin: -.6rem 0 1rem; text-align: center; font-size: .8rem; color: var(--muted); }
 .tp-card h3 { margin: 1.2rem 0 .5rem; font-size: 1.08rem; line-height: 1.7; text-align: center; }
 .tp-card-desc { margin: 0 0 1.2rem; font-size: .95rem; line-height: 1.9; color: var(--muted); }
 .tp-card-price { margin: 0 0 1.2rem; text-align: center; }
