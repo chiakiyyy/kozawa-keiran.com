@@ -17,7 +17,7 @@ export const productGroups: ProductGroup[] = [
   {
     id: 'box',
     name: '業務用（10kg箱）',
-    lead: '飲食店・製菓・給食施設など、まとまった数量でお使いの方向けです。サイズをお選びいただけます。',
+    lead: '飲食店・製菓・給食施設など、まとまった数量でお使いの方向けの業務用卵です。10kg箱はLL・L・M・MS・Sの各サイズからお選びいただけます。最小注文は1ケース（約10kg）からです。',
     img: '/images/products/biz-10kg.webp',
     items: [
       { name: 'とれたて（白玉）', spec: '10kg箱' },
@@ -28,7 +28,7 @@ export const productGroups: ProductGroup[] = [
   {
     id: 'pack',
     name: 'パック卵',
-    lead: '小売店・店頭販売、ご家庭向けのパック詰めです。',
+    lead: '小売店・店頭販売向けのパック詰めです。10個入パックはL・M・MS・S、6個入パック、赤玉パックをご用意しています。',
     img: '/images/products/pack.webp',
     items: [
       { name: 'とれたて（白玉）', spec: 'パック' },
@@ -40,7 +40,7 @@ export const productGroups: ProductGroup[] = [
   {
     id: 'brand',
     name: 'ブランド卵',
-    lead: 'こだわりの飼育・飼料で知られるブランド卵も取り扱っています。',
+    lead: 'こだわりの飼育・飼料で知られるブランド卵も取り扱っています。飲食店のメニューや小売店の店頭販売にご利用ください。',
     img: '/images/products/brand.webp',
     items: [
       { name: 'ヨード卵' }, { name: '森の玉子' }, { name: 'メルヘン卵' }, { name: '地養卵', spec: 'パック' },
@@ -49,7 +49,7 @@ export const productGroups: ProductGroup[] = [
   {
     id: 'other',
     name: 'うずら卵・温泉卵',
-    lead: 'お弁当・お惣菜・トッピングなどにお使いいただけます。',
+    lead: 'うずら卵はお弁当・お惣菜に、温泉卵（パック）はトッピングや付け合わせにお使いいただけます。',
     img: '/images/products/quail-onsen.webp',
     items: [
       { name: 'うずら卵' }, { name: '温泉卵', spec: 'パック' },
