@@ -8,10 +8,17 @@ import { productGroups, sizes } from '../data/products';
 import ContactSection from '../components/ContactSection.astro';
 
 ---
-<Layout title="業務用卵の商品紹介｜10kg箱・パック卵・ブランド卵｜富山の小澤鶏卵" description="富山の小澤鶏卵の商品紹介。業務用の10kg箱（LL〜S）、パック卵、ブランド卵、うずら卵、温泉卵まで。飲食店・製菓・給食施設向けの業務用卵をご用意しています。">
+<Layout title="富山の業務用卵 商品紹介｜10kg箱・パック卵・ブランド卵｜小澤鶏卵" description="富山の業務用卵・鶏卵卸、小澤鶏卵の商品紹介。10kg箱（LL・L・M・MS・S）、パック卵、赤玉・白玉、ブランド卵、うずら卵、温泉卵まで。飲食店・製菓・給食施設向けに定期納品、富山市内は当日配達に対応。">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://kozawa-keiran.com/' },
+      { '@type': 'ListItem', position: 2, name: '富山の業務用卵 商品紹介', item: 'https://kozawa-keiran.com/products/' },
+    ],
+  })}/>
   <Header/>
   <main>
-    <PageHero en="Products" ja="業務用たまごの商品紹介" lead="飲食店・製菓・給食施設などで使う、業務用のたまごをご紹介します。ギフト・ご自宅用のたまごは、オンラインショップでご覧いただけます。"/>
+    <PageHero en="Products" ja="富山の業務用卵 商品紹介" lead="富山の飲食店・製菓・給食施設などで使う業務用卵をご紹介します。ギフト・ご自宅用のたまごは、オンラインショップでご覧いただけます。"/>
 
     <!-- 取り扱い商品 -->
     <section class="pd-lineup">
@@ -46,7 +53,7 @@ import ContactSection from '../components/ContactSection.astro';
     <section class="pd-biz">
       <div class="container pd-biz-grid">
         <div class="pd-biz-text">
-          <h3>業務用のお取引について</h3>
+          <h3>富山の業務用卵・お取引について</h3>
           <p>飲食店・給食施設・食品加工業者様へ、10kg箱やパック卵を定期的にお届けしています。配達エリア、注文の締め切り、お支払い方法は、法人のお客様のページでご案内しています。</p>
           <ul class="pd-biz-checks">
             <li>✓ 定期納品・数量のご相談</li>
@@ -54,7 +61,7 @@ import ContactSection from '../components/ContactSection.astro';
             <li>✓ 1ケース（約10kg）から</li>
             <li>✓ 請求書払い（掛け売り）</li>
           </ul>
-          <p style="margin-top:1.5rem"><a href="/business/" class="btn btn-primary">法人のお客様へ</a></p>
+          <p style="margin-top:1.5rem"><a href="/business/" class="btn btn-primary">富山の業務用卵・配達案内はこちら</a></p>
         </div>
         <div class:list={["pd-biz-img", { "img-fallback": false }]}>
           <img src="/images/feature/feature-factory.jpg" width="375" height="249" alt="検卵ライン" loading="lazy" onerror="this.closest('.pd-biz-img').classList.add('img-fallback')"/>
