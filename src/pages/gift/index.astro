@@ -12,6 +12,41 @@ const yen = (g: { price: number; shippingFee: number; priceNote?: string }) =>
   `${g.price.toLocaleString('ja-JP')}円${g.priceNote ?? ''}（税込・${g.shippingFee ? '送料別' : '送料込み'}）`;
 ---
 <Layout title="卵ギフト・オンラインショップ｜朝どれ赤玉・卵かけご飯セット｜小澤鶏卵" description="富山の鶏卵専門店・小澤鶏卵のオンラインショップ。約3割しかない希少な朝どれ赤玉（Lサイズ）のギフトを、価格据え置きでチルドゆうパック配送。お中元・お歳暮・内祝いに。">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    name: '小澤鶏卵 ギフト商品一覧',
+    itemListElement: gifts.map((g, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: {
+        '@type': 'Product',
+        name: g.name,
+        description: g.desc,
+        image: `https://kozawa-keiran.com${g.img}`,
+        brand: { '@type': 'Brand', name: '小澤鶏卵' },
+        offers: g.variants ? {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'JPY',
+          lowPrice: Math.min(...g.variants.map(v => v.price)),
+          highPrice: Math.max(...g.variants.map(v => v.price)),
+          offerCount: g.variants.length,
+          availability: 'https://schema.org/InStock',
+          url: `https://kozawa-keiran.com/gift/#${g.id}`,
+          offers: g.variants.map(v => ({
+            '@type': 'Offer', name: v.label, price: v.price, priceCurrency: 'JPY',
+            availability: 'https://schema.org/InStock',
+            url: 'https://kozawa-keiran.com/gift/order/?item=' + g.id,
+            shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'JPY' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'JP' } },
+          })),
+        } : {
+          '@type': 'Offer',
+          price: g.price, priceCurrency: 'JPY',
+          availability: 'https://schema.org/InStock',
+          url: `https://kozawa-keiran.com/gift/order/?item=${g.id}`,
+          shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: g.shippingFee, currency: 'JPY' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'JP' } },
+        },
+      },
+    })),
+  })}/>
   <Header/>
   <main>
     <PageHero en="Gift" ja="ギフト・オンラインショップ" lead="お中元・お歳暮・内祝いに。日本の卵のうち約3割しかない希少な赤玉を、価格据え置きで大切な方へお届けします。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#lineup" class="btn btn-primary">ギフトを選ぶ</a></p></PageHero>
