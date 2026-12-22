@@ -12,6 +12,10 @@ const faqs = [
 ];
 ---
 <Layout title="お問い合わせ｜業務用たまご・ギフトのご相談｜富山の小澤鶏卵" description="小澤鶏卵へのお問い合わせ。業務用たまごのお取引、商品、ギフト・通販についてのご相談を、お電話・LINE・フォームで承ります。">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+  })}/>
   <Header/>
   <main>
     <PageHero en="Contact" ja="お問い合わせ" lead="ご注文・ご質問など、お気軽にお問い合わせください。"/>
@@ -50,9 +54,8 @@ const faqs = [
               </svg>
             </div>
             <h2>お問い合わせフォーム</h2>
-            <p class="method-email">info@kozawa-keiran.com</p>
-            <p>24時間受付・翌営業日返信</p>
-            <a href="#form" class="method-btn">フォームを開く</a>
+            <p>24時間受付・翌営業日までにご返信します</p>
+            <a href="#form" class="method-btn">フォームへ進む</a>
           </div>
         </div>
       </div>

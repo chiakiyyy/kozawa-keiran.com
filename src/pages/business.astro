@@ -57,11 +57,11 @@ const faqs = [
     provider: { '@type': 'LocalBusiness', name: '小澤鶏卵', telephone: '076-466-3815', url: 'https://kozawa-keiran.com/' },
     areaServed: [{ '@type': 'City', name: '富山市' }, { '@type': 'State', name: '富山県' }],
     audience: { '@type': 'BusinessAudience', audienceType: '飲食店・ホテル・給食施設・スーパー・食品事業者' },
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: '業務用卵', itemListElement: ['業務用卵 10kg箱（LL・L・M・MS・S）','パック卵','赤玉','とれたて（白玉）','ブランド卵','うずら卵','温泉卵'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: n } })) },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: '業務用卵', itemListElement: ['業務用卵 10kg箱（LL・L・M・MS・S）','パック卵','赤玉','とれたて（白玉）','ブランド卵','うずら卵','温泉卵'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) },
   })}/>
   <Header/>
   <main>
-    <PageHero en="For Business" ja="富山の業務用卵・鶏卵卸（法人のお客様）" img="/images/business_hero.png" lead="富山市内・富山県の飲食店・ホテル・給食施設・スーパーへ、毎日使う業務用卵を安定してお届けします。1945年創業の鶏卵卸として、10kg箱・パック卵の定期納品を承ります。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#contact-form" class="btn btn-primary">法人取引のご相談はこちら</a></p></PageHero>
+    <PageHero en="For Business" ja="富山の業務用卵・鶏卵卸（法人のお客様）" img="/images/business_hero.webp" alt="業務用卵を配送車へ積み込む様子" lead="富山市内・富山県の飲食店・ホテル・給食施設・スーパーへ、毎日使う業務用卵を安定してお届けします。1945年創業の鶏卵卸として、10kg箱・パック卵の定期納品を承ります。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#contact-form" class="btn btn-primary">法人取引のご相談はこちら</a></p></PageHero>
 
     <!-- お悩み -->
     <section class="sec">

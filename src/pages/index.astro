@@ -15,9 +15,9 @@ const gift = gifts[0];
 const yen = (n: number) => n.toLocaleString('ja-JP');
 
 const entries = [
-  { label: '法人のお客様', egg: '/images/entry/egg-biz.webp', href: '/business/', img: '/images/business_hero.png', art: '/images/illust-biz.png', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="42" width="62" height="40" rx="4" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M70 54h18l14 14v14H70z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M77 58h10l8 9H77z" fill="#FFF6CC"/><circle cx="28" cy="86" r="9" fill="#643E2F"/><circle cx="88" cy="86" r="9" fill="#643E2F"/><circle cx="28" cy="86" r="3.5" fill="#fff"/><circle cx="88" cy="86" r="3.5" fill="#fff"/><ellipse cx="39" cy="61" rx="10" ry="12.5" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M8 74h62" stroke="#CF470E" stroke-width="3"/></svg>`, bg: '#FBE7D5', desc: '飲食店・ホテル・給食施設・スーパーなどへ、業務用たまごを当日配達します。', go: '法人のお客様はこちら' },
+  { label: '法人のお客様', egg: '/images/entry/egg-biz.webp', href: '/business/', img: '/images/business_hero.webp', art: '/images/illust-biz.png', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="42" width="62" height="40" rx="4" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M70 54h18l14 14v14H70z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M77 58h10l8 9H77z" fill="#FFF6CC"/><circle cx="28" cy="86" r="9" fill="#643E2F"/><circle cx="88" cy="86" r="9" fill="#643E2F"/><circle cx="28" cy="86" r="3.5" fill="#fff"/><circle cx="88" cy="86" r="3.5" fill="#fff"/><ellipse cx="39" cy="61" rx="10" ry="12.5" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M8 74h62" stroke="#CF470E" stroke-width="3"/></svg>`, bg: '#FBE7D5', desc: '飲食店・ホテル・給食施設・スーパーなどへ、業務用たまごを当日配達します。', go: '法人のお客様はこちら' },
   { label: 'オンラインショップ', egg: '/images/entry/egg-shop.webp', href: '/gift/', img: '/images/gift/tkg-set.webp', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="12" width="52" height="96" rx="10" fill="#fff" stroke="#643E2F" stroke-width="3"/><rect x="40" y="24" width="40" height="52" rx="3" fill="#FFF6CC"/><ellipse cx="60" cy="48" rx="10" ry="13" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><rect x="42" y="82" width="36" height="14" rx="7" fill="#CF470E"/><path d="M52 89h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`, bg: '#FFF0C2', desc: 'ギフトや、ご家庭用のたまごを、オンラインでご注文いただけます。', go: 'ご注文はこちら' },
-  { label: '直売所のご案内', egg: '/images/entry/egg-store.webp', href: '/store/', img: '/images/shop/hero-family.jpg', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="56" width="80" height="48" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M14 56l8-24h76l8 24z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M42 32l-6 24M60 32v24M78 32l6 24" stroke="#fff" stroke-width="5"/><rect x="48" y="72" width="24" height="32" fill="#FFE200" stroke="#643E2F" stroke-width="3"/><ellipse cx="60" cy="19" rx="7" ry="9" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M26 74h14v12H26z" fill="#FFF6CC" stroke="#643E2F" stroke-width="2"/></svg>`, bg: '#E6EEF2', desc: '富山市婦中町の事務所です。駐車場・所在地・営業時間をご案内します。', go: 'アクセスを見る' },
+  { label: '直売所のご案内', egg: '/images/entry/egg-store.webp', href: '/store/', img: '/images/shop/hero-family.webp', illus: `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="56" width="80" height="48" fill="#fff" stroke="#643E2F" stroke-width="3"/><path d="M14 56l8-24h76l8 24z" fill="#CF470E" stroke="#643E2F" stroke-width="3" stroke-linejoin="round"/><path d="M42 32l-6 24M60 32v24M78 32l6 24" stroke="#fff" stroke-width="5"/><rect x="48" y="72" width="24" height="32" fill="#FFE200" stroke="#643E2F" stroke-width="3"/><ellipse cx="60" cy="19" rx="7" ry="9" fill="#FFE200" stroke="#643E2F" stroke-width="2.5"/><path d="M26 74h14v12H26z" fill="#FFF6CC" stroke="#643E2F" stroke-width="2"/></svg>`, bg: '#E6EEF2', desc: '富山市婦中町の事務所です。駐車場・所在地・営業時間をご案内します。', go: 'アクセスを見る' },
 ];
 const storeRows = [
   ['所在地', '〒939-2716 富山県富山市婦中町下轡田25-1'],
@@ -31,7 +31,7 @@ const bizPoints = [
   { title: '法人向け請求書払い', body: '<span class="nw">掛け売りに</span><span class="nw">対応しています</span>' },
 ];
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('富山県富山市婦中町下轡田25-1');
-const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/images/shop/point4.jpg', '/images/feature/feature-factory.jpg', '/images/shop/hero-family.jpg', '/images/business_hero.png'];
+const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.webp', '/images/shop/point4.webp', '/images/feature/feature-factory.jpg', '/images/shop/hero-family.webp', '/images/business_hero.webp'];
 ---
 <Layout title="富山の業務用卵・鶏卵卸｜当日配達と卵ギフト通販｜小澤鶏卵" description="1945年から、富山の朝に。富山の鶏卵専門店・小澤鶏卵は、飲食店・ホテル・給食施設向け業務用卵の卸売と富山市内当日配達、希少な朝どれ赤玉のギフト通販を行っています。">
   <Header/>
@@ -94,7 +94,7 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
           <p class="tp-lineup-lead">飲食店・洋菓子店・ホテル・給食施設・小売店など、富山の事業者様へ。用途や必要な数量に合わせて、業務用卵の卸売・定期納品のご相談を承っています。</p>
         </div>
         <div class="tp-biz-intro fade-up">
-          <div class="tp-biz-frame"><img src="/images/business_hero.png" width="1536" height="1024" alt="たまごを積み込む配送の様子" loading="lazy"/></div>
+          <div class="tp-biz-frame"><img src="/images/business_hero.webp" width="1536" height="1024" alt="たまごを積み込む配送の様子" loading="lazy"/></div>
           <div class="tp-biz-intro-text">
             <h3>富山の事業者様の、<br/>毎日の仕込みに。</h3>
             <p>10kg箱やパック卵を、ご注文の数量に合わせてお届けしています。富山市内は、月・水・金の午前9:30までのご注文で、当日夕方に配達します。高岡市・射水市・砺波市など、県内各地へのお届けもご相談ください。</p>
@@ -159,7 +159,7 @@ const workImgs = ['/images/feature/feature-egg.jpg', '/images/hero_main.png', '/
 
     <!-- 06 私たちについて -->
     <section class="tp-about">
-      <div class="tp-about-photo fade-up"><img src="/images/shop/point1.jpg" width="1536" height="1024" alt="富山の風景" loading="lazy"/></div>
+      <div class="tp-about-photo fade-up"><img src="/images/shop/point1.webp" width="1280" height="853" alt="富山の風景" loading="lazy"/></div>
       <div class="tp-about-body">
         <div class="tp-about-text fade-up">
           <p>富山の暮らしとともに歩んできた小澤鶏卵。飲食店の厨房へ、ご家庭の食卓へ、たまごをお届けしてきました。</p>
