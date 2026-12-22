@@ -6,9 +6,9 @@
 export const commitments = [
   { num: '01', img: '/images/feature/feature-chickens.jpg',        title: '健康な鶏から、健康なたまごを', body: '鶏の健康を第一に、衛生的な環境で育てています。飼料には富山県推奨品種の飼料用米を15％以上配合しています。' },
   { num: '02', img: '/images/feature/feature-egg.jpg', title: '新鮮さをそのままに',           body: '毎日、丁寧に集卵し、鮮度を保ったまま出荷しています。卵本来のコクと甘みをご賞味ください。' },
-  { num: '03', img: '/images/hero_main.png', title: '徹底した品質管理',         body: '洗卵・選別・検査・包装まで、すべての工程で厳しい基準を設け、品質管理を徹底しています。' },
-  { num: '04', img: '/images/business_hero.png',       title: '迅速・丁寧な配送',             body: '富山県内を中心に、毎日新鮮な卵をお届けしています。ご希望の時間・数量に合わせて柔軟に対応します。' },
-  { num: '05', img: '/images/shop/hero-family.jpg',    title: '地域の食卓を支える存在へ',     body: '地元に根ざした鶏卵の生産・販売を通じて、地域の皆さまの「おいしい」を支え続けます。' },
+  { num: '03', img: '/images/hero_main.webp', title: '徹底した品質管理',         body: '洗卵・選別・検査・包装まで、すべての工程で厳しい基準を設け、品質管理を徹底しています。' },
+  { num: '04', img: '/images/business_hero.webp',       title: '迅速・丁寧な配送',             body: '富山県内を中心に、毎日新鮮な卵をお届けしています。ご希望の時間・数量に合わせて柔軟に対応します。' },
+  { num: '05', img: '/images/shop/hero-family.webp',    title: '地域の食卓を支える存在へ',     body: '地元に根ざした鶏卵の生産・販売を通じて、地域の皆さまの「おいしい」を支え続けます。' },
 ];
 
 export const processSteps = [
