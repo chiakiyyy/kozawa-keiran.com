@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { news, formatNewsDate, type NewsArticle } from '../../data/news';
+
+export function getStaticPaths() {
+  return news.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+interface Props { article: NewsArticle; }
+const { article } = Astro.props;
+const url = `https://kozawa-keiran.com/news/${article.slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    inLanguage: 'ja',
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: '小澤鶏卵', url: 'https://kozawa-keiran.com/' },
+    publisher: { '@type': 'Organization', name: '小澤鶏卵', url: 'https://kozawa-keiran.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: 'https://kozawa-keiran.com/' },
+      { '@type': 'ListItem', position: 2, name: 'お知らせ・コラム', item: 'https://kozawa-keiran.com/news/' },
+      { '@type': 'ListItem', position: 3, name: article.title, item: url },
+    ],
+  },
+];
+---
+<Layout title={`${article.title}｜お知らせ・コラム｜小澤鶏卵`} description={article.description}>
+  <Header/>
+  <main>
+    <section class="sec">
+      <div class="container nrw">
+        <nav class="crumb" aria-label="パンくずリスト">
+          <a href="/">トップ</a><span aria-hidden="true">›</span>
+          <a href="/news/">お知らせ・コラム</a><span aria-hidden="true">›</span>
+          <span aria-current="page">{article.title}</span>
+        </nav>
+
+        <article class="post">
+          <p class="post-meta">
+            <time datetime={article.date}>{formatNewsDate(article.date)}</time>
+            <span class="news-cat">{article.category}</span>
+          </p>
+          <h1>{article.title}</h1>
+          <div class="post-body">
+            {article.body.map(p => p.startsWith('## ')
+              ? <h2>{p.slice(3)}</h2>
+              : <p>{p}</p>)}
+          </div>
+
+          {article.links && article.links.length > 0 && (
+            <div class="post-links">
+              {article.links.map(l => (
+                <a href={l.href} class="btn-circle" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+              ))}
+            </div>
+          )}
+
+          <p class="post-back"><a href="/news/">← お知らせ・コラム一覧へ戻る</a></p>
+        </article>
+      </div>
+    </section>
+
+    <ContactSection title="たまごのことなら、お気軽にご相談ください。" lead="法人のお取引のご相談、商品やギフトのお問い合わせは、お電話・LINE・フォームからどうぞ。"/>
+  </main>
+  <Footer/>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}/>
+</Layout>
+
+<style>
+.crumb { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .9rem; color: var(--muted); margin-bottom: 2rem; }
+.crumb a { color: inherit; }
+.post { max-width: 760px; margin: 0 auto; }
+.post-meta { display: flex; gap: 1rem; align-items: center; margin: 0 0 .8rem; }
+.post-meta time { font-family: Manrope, sans-serif; color: var(--muted); font-size: .95rem; }
+.news-cat { background: var(--amber-bg); font-size: .82rem; font-weight: 700; padding: .2rem .8rem; border-radius: 999px; white-space: nowrap; }
+.post h1 { margin: 0 0 2rem; font-size: clamp(1.5rem, 3.5vw, 2.1rem); line-height: 1.5; letter-spacing: .04em; }
+.post-body p { line-height: 2.1; letter-spacing: .04em; margin: 0 0 1.4rem; }
+.post-body h2 { font-size: 1.25rem; margin: 2.4rem 0 1rem; padding-bottom: .4rem; border-bottom: 3px solid var(--brand); }
+.post-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 3rem 0 1rem; }
+.post-back { text-align: center; margin-top: 2.5rem; }
+.post-back a { color: var(--cta-text); font-weight: 700; text-decoration: none; }
+.post-back a:hover { text-decoration: underline; }
+</style>

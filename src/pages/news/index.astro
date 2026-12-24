@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import PageHero from '../../components/PageHero.astro';
+import Footer from '../../components/Footer.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import NewsList from '../../components/NewsList.astro';
+import { news } from '../../data/news';
+---
+<Layout title="お知らせ・コラム｜小澤鶏卵" description="富山の鶏卵専門店・小澤鶏卵からのお知らせと、卵の保存方法などのコラム。商品リニューアル、公式LINE、直売・ギフトのご案内をお届けします。">
+  <Header/>
+  <main>
+    <PageHero en="News" ja="お知らせ・コラム" lead="小澤鶏卵からのお知らせと、卵にまつわるコラムをお届けします。"/>
+
+    <section class="sec">
+      <div class="container nrw">
+        <NewsList items={news}/>
+      </div>
+    </section>
+
+    <ContactSection title="たまごのことなら、お気軽にご相談ください。" lead="法人のお取引のご相談、商品やギフトのお問い合わせは、お電話・LINE・フォームからどうぞ。"/>
+  </main>
+  <Footer/>
+</Layout>
+
+<style>
+</style>
