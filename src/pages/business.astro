@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import PageHero from '../components/PageHero.astro';
 import Footer from '../components/Footer.astro';
 import WorksSections from '../components/WorksSections.astro';
+import LineButton from '../components/LineButton.astro';
 const ic = (d) => `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const targets = [
   { icon: ic('<path d="M8 22h32a16 16 0 0 1-32 0z"/><path d="M18 14c0-3 3-3 3-6M26 14c0-3 3-3 3-6"/><path d="M34 6l-8 14"/>'), name:'ラーメン店' },
@@ -61,7 +62,7 @@ const faqs = [
   })}/>
   <Header/>
   <main>
-    <PageHero en="For Business" ja="富山の業務用卵・鶏卵卸（法人のお客様）" img="/images/business_hero.webp" alt="業務用卵を配送車へ積み込む様子" lead="富山市内・富山県の飲食店・ホテル・給食施設・スーパーへ、毎日使う業務用卵を安定してお届けします。1945年創業の鶏卵卸として、10kg箱・パック卵の定期納品を承ります。"><p style="text-align:center;margin:1.5rem 0 .5rem"><a href="#contact-form" class="btn btn-primary">法人取引のご相談はこちら</a></p></PageHero>
+    <PageHero en="For Business" ja="富山の業務用卵・鶏卵卸（法人のお客様）" img="/images/business_hero.webp" alt="業務用卵を配送車へ積み込む様子" lead="富山市内・富山県の飲食店・ホテル・給食施設・スーパーへ、毎日使う業務用卵を安定してお届けします。1945年創業の鶏卵卸として、10kg箱・パック卵の定期納品を承ります。"><p style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin:1.5rem 0 .5rem"><a href="#contact-form" class="btn btn-primary">法人取引のご相談はこちら</a><LineButton text="LINEでそのまま相談する" href="https://line.me/R/ti/p/@215bpskd"/></p></PageHero>
 
     <!-- お悩み -->
     <section class="sec">
