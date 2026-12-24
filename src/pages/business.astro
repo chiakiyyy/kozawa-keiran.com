@@ -12,6 +12,7 @@ const targets = [
   { icon: ic('<rect x="10" y="8" width="28" height="32" rx="2"/><path d="M17 16h4M27 16h4M17 24h4M27 24h4M20 40v-8h8v8"/>'), name:'ホテル' },
   { icon: ic('<path d="M6 10h6l5 20h20l4-14H14"/><circle cx="20" cy="38" r="2.5"/><circle cx="34" cy="38" r="2.5"/>'), name:'スーパー' },
   { icon: ic('<path d="M6 20L24 10l18 10-18 10z"/><path d="M14 25v9c0 3 20 3 20 0v-9"/>'), name:'給食施設' },
+  { icon: ic('<path d="M24 40s-14-8-14-18a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10-14 18-14 18z"/>'), name:'介護施設' },
   { icon: ic('<path d="M8 40V18l16-10 16 10v22"/><path d="M8 18h32M18 40V28h12v12"/>'), name:'催事・イベント' },
 ];
 const concerns = [
@@ -37,9 +38,11 @@ const faqs = [
   { q:'赤玉と白玉、どちらも注文できますか？', a:'はい。とれたて（白玉）と赤玉の両方を、10kg箱・パックでご用意しています。ブランド卵、うずら卵、温泉卵も取り扱っています。' },
   { q:'見積もりはどうすればよいですか？', a:'お電話・フォーム・LINEで、ご希望の商品・サイズ・数量・配達先をお知らせください。担当者よりお見積もりをご提示します。' },
   { q:'当日配達の条件を教えてください。', a:'月・水・金の午前9:30までにご注文いただくと、富山市内へ当日夕方にお届けします。富山市外・県内各地への配達はご相談ください。' },
+  { q:'飲食店の卵の仕入れにも対応していますか？', a:'はい。ラーメン店・洋菓子店をはじめ、富山の飲食店様へ業務用卵を定期納品しています。用途に合わせたサイズ（LL〜S）や赤玉・白玉のご提案、数量の増減にも柔軟に対応します。' },
+  { q:'給食施設や介護施設への納品はできますか？', a:'はい。給食施設・介護施設・ホテルなどへの定期納品を承っています。衛生管理の工程や納品条件は、お問い合わせの際にご案内します。' },
 ];
 ---
-<Layout title="富山の業務用卵・鶏卵卸｜飲食店・給食へ当日配達｜小澤鶏卵" description="富山で業務用卵・鶏卵卸をお探しなら小澤鶏卵。10kg箱（LL・L・M・MS・S）・パック卵、赤玉・白玉・ブランド卵を飲食店・ホテル・給食施設・スーパーへ定期納品。月・水・金9:30までのご注文で富山市内へ当日夕方に配達。最小1ケース、請求書払い対応。">
+<Layout title="富山の業務用卵・鶏卵卸｜富山市内当日配達・飲食店給食納品｜小澤鶏卵" description="富山で業務用卵・鶏卵卸をお探しなら小澤鶏卵。富山市内へ月・水・金9:30までのご注文で当日夕方に配達します。10kg箱（LL・L・M・MS・S）・パック卵、赤玉・白玉・ブランド卵を飲食店の仕入れ、ホテル・給食施設・介護施設・スーパーへの納品に。最小1ケース、請求書払い対応。">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -57,7 +60,7 @@ const faqs = [
     serviceType: '業務用卵の卸売・配達',
     provider: { '@type': 'LocalBusiness', name: '小澤鶏卵', telephone: '076-466-3815', url: 'https://kozawa-keiran.com/' },
     areaServed: [{ '@type': 'City', name: '富山市' }, { '@type': 'State', name: '富山県' }],
-    audience: { '@type': 'BusinessAudience', audienceType: '飲食店・ホテル・給食施設・スーパー・食品事業者' },
+    audience: { '@type': 'BusinessAudience', audienceType: '飲食店・ホテル・給食施設・介護施設・スーパー・食品事業者' },
     hasOfferCatalog: { '@type': 'OfferCatalog', name: '業務用卵', itemListElement: ['業務用卵 10kg箱（LL・L・M・MS・S）','パック卵','赤玉','とれたて（白玉）','ブランド卵','うずら卵','温泉卵'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) },
   })}/>
   <Header/>
@@ -149,7 +152,7 @@ const faqs = [
     <!-- 配達エリア -->
     <section class="sec sec--cream">
       <div class="container">
-        <div class="ttl"><h2 class="ttl-en">配達エリアと当日配達</h2>
+        <div class="ttl"><h2 class="ttl-en">富山市内への配達エリアと当日配達</h2>
         </div>
         <div class="area-grid">
           <div class="area-main">
@@ -182,6 +185,8 @@ const faqs = [
           <li><b>10kg箱はLL・L・M・MS・Sの各サイズ。</b>とれたて（白玉）・赤玉・ブランド卵・うずら卵・温泉卵まで、用途に合わせてお選びいただけます。</li>
           <li><b>富山市内は当日夕方にお届け。</b>月・水・金の午前9:30までのご注文が対象です。自社便で、温度を管理して配送します。</li>
           <li><b>請求書払い（掛け売り）に対応。</b>法人・個人事業主様は、1ケース（約10kg）からご相談いただけます。</li>
+          <li><b>飲食店の仕入れに。</b>毎日使う卵だからこそ、サイズの均一さと安定供給が大切です。仕込み量に合わせた定期納品や、繁忙期の数量増減にもご相談ください。サイズ選びの目安は<a href="/news/egg-size-guide/">コラム「業務用卵のサイズの選び方」</a>もご覧ください。</li>
+          <li><b>給食・介護施設への納品に。</b>洗浄・オゾン水殺菌・検卵・紫外線殺菌の工程を経て出荷し、温度管理した自社便でお届けします。施設の献立・発注サイクルに合わせた納品条件をご提案します。</li>
         </ul>
       </div>
     </section>

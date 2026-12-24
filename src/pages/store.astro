@@ -13,19 +13,20 @@ const rows = [
   ['営業時間', '月〜土 8:00〜17:00（日祝休業）'],
   ['駐車場', 'あり（事務所前の敷地内）'],
   ['購入方法', '卵は鮮度のため奥で保管しています。事務所でお気軽に声をかけてください。'],
-  ['直売の商品・価格', '日によって変わります。お電話・LINEでご確認ください。'],
+  ['直売の商品', '朝どれ赤玉（Lサイズ中心）ほか'],
+  ['直売の価格', '日によって変わります。お電話・LINEでご確認ください。'],
 ];
 const mapQuery = encodeURIComponent('富山県富山市婦中町下轡田25-1');
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
 ---
-<Layout title="卵の直売所・アクセス｜富山市婦中町｜小澤鶏卵" description="富山市婦中町の小澤鶏卵。事務所前で朝どれ赤玉を直売しています。駐車場あり、月〜土8:00〜17:00（日祝休業）。卵は奥で保管しているため、事務所で声をかけてください。">
+<Layout title="富山市婦中町の卵直売所｜朝どれ赤玉Lサイズの直売｜小澤鶏卵" description="富山市婦中町下轡田の卵直売所・小澤鶏卵。事務所前で朝どれ赤玉（Lサイズ中心）を直売しています。敷地内駐車場あり、月〜土8:00〜17:00（日祝休業）。商品・価格はお電話・LINEでご確認ください。">
   <Header/>
   <main>
-    <PageHero en="Store" ja="直売所のご案内" lead="富山市婦中町の事務所前で、朝どれ赤玉を直売しています。駐車場があります。ご来店の前に、お電話・LINEでご確認いただくと安心です。"/>
+    <PageHero en="Store" ja="富山市婦中町の卵直売所" lead="富山市婦中町下轡田の事務所前で、朝どれ赤玉を直売しています。敷地内に駐車場があります。ご来店の前に、お電話・LINEでご確認いただくと安心です。"/>
 
     <section class="sec">
       <div class="container st">
-        <div class="ttl"><h2 class="ttl-en">所在地・営業時間・購入方法</h2></div>
+        <div class="ttl"><h2 class="ttl-en">婦中町の直売所：所在地・営業時間・購入方法</h2></div>
         <p class="st-lead">卵は鮮度のため奥で保管していますので、事務所でお気軽に声をかけてください。直売の商品・価格は日によって変わります。お電話（<a href="tel:076-466-3815">076-466-3815</a>）・LINEでご確認ください。</p>
         <dl class="st-dl">
           {rows.map(([dt, dd]) => (<><dt>{dt}</dt><dd>{dt === '電話番号' ? <a href="tel:076-466-3815">{dd}</a> : dd}</dd></>))}
@@ -38,6 +39,7 @@ const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery;
           <iframe title="小澤鶏卵の地図" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="360"></iframe>
         </div>
         <p style="text-align:center;margin-top:2rem"><a href={mapUrl} target="_blank" rel="noopener" class="btn-circle">Googleマップで開く</a></p>
+        <p class="st-lead" style="margin-top:2.5rem">富山市内で卵の直売所をお探しの方へ。小澤鶏卵は1945年創業の鶏卵専門店で、業務用卵の卸・配達の傍ら、事務所前でご家庭向けの直売も行っています。赤玉と白玉の違いは<a href="/news/red-white-egg/">コラム</a>で、ギフトや通販は<a href="/gift/">ギフト・商品ページ</a>でご案内しています。</p>
       </div>
     </section>
 
