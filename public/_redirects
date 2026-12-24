@@ -10,10 +10,6 @@
 /shop/          /gift/       301
 /stores         /business/   301
 /stores/        /business/   301
-/news/detail    /            301
-/news/detail/   /            301
-/news           /            301
-/news/          /            301
 /feature        /about/      301
 /feature/       /about/      301
 /works          /business/   301
