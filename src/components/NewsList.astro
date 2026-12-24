@@ -1,0 +1,26 @@
+---
+import { formatNewsDate, type NewsArticle } from '../data/news';
+interface Props { items: NewsArticle[]; }
+const { items } = Astro.props;
+---
+<ul class="news-list">
+  {items.map(n => (
+    <li>
+      <a href={n.href}>
+        <time datetime={n.date}>{formatNewsDate(n.date)}</time>
+        <span class="news-cat">{n.category}</span>
+        <span class="news-title">{n.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+.news-list { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; }
+.news-list li { border-bottom: 1px solid var(--border); }
+.news-list a { display: flex; gap: 1.2rem; align-items: center; padding: 1.2rem .5rem; text-decoration: none; color: inherit; flex-wrap: wrap; }
+.news-list a:hover .news-title { color: var(--cta-text); text-decoration: underline; }
+.news-list time { font-family: Manrope, sans-serif; color: var(--muted); font-size: .95rem; }
+.news-cat { background: var(--amber-bg); font-size: .82rem; font-weight: 700; padding: .2rem .8rem; border-radius: 999px; white-space: nowrap; }
+.news-title { flex: 1; min-width: 12rem; font-weight: 500; }
+</style>
